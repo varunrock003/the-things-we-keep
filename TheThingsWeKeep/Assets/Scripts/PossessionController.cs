@@ -1,113 +1,84 @@
-
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Allows the Spirit to possess nearby household objects
-/// and invoke their unique interaction verbs.
-/// </summary>
+/// <summary>Possesses nearby objects and invokes their existing UnityEvent verbs.</summary>
 [RequireComponent(typeof(SpiritMovement))]
 public class PossessionController : MonoBehaviour
 {
-    [Header("Possession")]
-    [Min(0f)]
-    public float possessionRange = 2f;
-
+    [Min(0f)] public float possessionRange = 2f;
     public PossessableObject[] objectsInRoom;
-
-    [Header("Events")]
-    public UnityEvent onPossessed;
-    public UnityEvent onReleased;
-
+    public UnityEvent onPossessed = new UnityEvent();
+    public UnityEvent onReleased = new UnityEvent();
+    [Header("Final house (optional)")]
+    public HouseGameManager gameManager;
+    public Transform houseRoot;
+    public LayerMask wallMask;
+    public bool showLegacyPrompt = true;
     private PossessableObject currentObject;
     private SpiritMovement movement;
-
     public PossessableObject CurrentObject => currentObject;
+    public bool InputAllowed => gameManager == null || gameManager.CanAcceptGameplayInput;
 
-    private void Awake()
-    {
-        movement = GetComponent<SpiritMovement>();
-    }
-
+    private void Awake() { movement = GetComponent<SpiritMovement>(); }
+    private void Start() { if (houseRoot != null) RefreshObjects(); }
     private void Update()
     {
+        if (currentObject != null && !currentObject.isActiveAndEnabled) ReleaseObject();
+        if (!InputAllowed) return;
         if (Input.GetKeyDown(KeyCode.E))
         {
-            if (currentObject != null)
-                ReleaseObject();
-            else
-                TryPossess();
+            if (currentObject != null) ReleaseObject();
+            else TryPossess();
         }
-
-        if (Input.GetKeyDown(KeyCode.Space) &&
-            currentObject != null)
-        {
+        if (Input.GetKeyDown(KeyCode.Space) && currentObject != null && InputAllowed)
             currentObject.UseVerb();
-        }
     }
 
-    /// <summary>
-    /// Possesses the nearest eligible object within range.
-    /// </summary>
+    /// <summary>Rebuilds the registry after room placement.</summary>
+    public void RefreshObjects()
+    {
+        if (houseRoot != null) objectsInRoom = houseRoot.GetComponentsInChildren<PossessableObject>(true);
+    }
+
+    /// <summary>Finds the nearest eligible object with a clear path through walls.</summary>
+    public PossessableObject FindNearbyObject()
+    {
+        if (objectsInRoom == null) return null;
+        PossessableObject nearest = null;
+        float best = possessionRange;
+        foreach (var obj in objectsInRoom)
+        {
+            if (obj == null || !obj.isActiveAndEnabled) continue;
+            float distance = Vector3.Distance(transform.position, obj.transform.position);
+            if (distance > best) continue;
+            if (wallMask.value != 0 && Physics.Linecast(transform.position, obj.transform.position, wallMask, QueryTriggerInteraction.Ignore)) continue;
+            nearest = obj;
+            best = distance;
+        }
+        return nearest;
+    }
+
     public void TryPossess()
     {
-        if (currentObject != null ||
-            objectsInRoom == null)
-            return;
-
-        PossessableObject nearest = null;
-        float nearestDistance = possessionRange;
-
-        foreach (PossessableObject obj in objectsInRoom)
-        {
-            if (obj == null ||
-                !obj.isActiveAndEnabled)
-                continue;
-
-            float distance = Vector3.Distance(
-                transform.position,
-                obj.transform.position
-            );
-
-            if (distance <= nearestDistance)
-            {
-                nearest = obj;
-                nearestDistance = distance;
-            }
-        }
-
-        if (nearest == null)
-        {
-            Debug.Log("No object nearby to possess.");
-            return;
-        }
-
-        currentObject = nearest;
+        if (!InputAllowed || currentObject != null) return;
+        currentObject = FindNearbyObject();
+        if (currentObject == null) return;
         currentObject.Possess();
-
         movement.SetMovementEnabled(false);
-        onPossessed?.Invoke();
+        onPossessed.Invoke();
     }
 
-    /// <summary>
-    /// Releases the currently possessed object.
-    /// </summary>
     public void ReleaseObject()
     {
-        if (currentObject == null)
-            return;
-
-        currentObject.Release();
-        currentObject = null;
-
+        if (currentObject != null)
+        {
+            currentObject.Release();
+            currentObject = null;
+            onReleased.Invoke();
+        }
         movement.SetMovementEnabled(true);
-        onReleased?.Invoke();
     }
 
-    /// <summary>
-    /// Releases the object and resets the Spirit position.
-    /// Called when restarting the kitchen.
-    /// </summary>
     public void ResetPossession()
     {
         ReleaseObject();
@@ -116,11 +87,9 @@ public class PossessionController : MonoBehaviour
 
     private void OnGUI()
     {
-        string message = currentObject == null
-            ? "WASD: Move | E: Possess nearby object"
-            : currentObject.objectName + " | Space: " +
-              currentObject.verbName + " | E: Release";
-
+        if (!showLegacyPrompt || !InputAllowed) return;
+        string message = currentObject == null ? "WASD: Move | E: Possess nearby object" :
+            currentObject.objectName + " | Space: " + currentObject.verbName + " | E: Release";
         GUI.Label(new Rect(20, 20, 750, 35), message);
     }
 }
