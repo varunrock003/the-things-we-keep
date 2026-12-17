@@ -4429,7 +4429,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Resume
+  m_text: Back
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 04d45624666e2904c9d19a7800af22ae, type: 2}
   m_sharedMaterial: {fileID: -4678978553900311397, guid: 04d45624666e2904c9d19a7800af22ae, type: 2}
