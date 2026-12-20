@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4546936271057005380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 192116693939227760}
+  - component: {fileID: 8174403111179759152}
+  m_Layer: 0
+  m_Name: PF_BedroomHUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &192116693939227760
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546936271057005380}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8174403111179759152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546936271057005380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d1f5dec2e44fa6e18561a1c20c648c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BedroomHUD
+  possession: {fileID: 0}
+  musicBox: {fileID: 0}
+  symbolIcons:
+  - {fileID: 2800000, guid: cda11ce73d89fca1e8338c55e9a9b9b9, type: 3}
+  - {fileID: 2800000, guid: a7fbb36e25bfb06c9b41a52d09705b0c, type: 3}
+  - {fileID: 2800000, guid: 390be4bf3c5160266aa3bf06ee83a180, type: 3}
+  - {fileID: 2800000, guid: 6a805f47037635ff4a0cb4117168da2a, type: 3}
+  - {fileID: 2800000, guid: 1571d65544c6f40f0bec180eb494f194, type: 3}
+  font: {fileID: 0}
+  panelColor: {r: 0.08, g: 0.07, b: 0.1, a: 0.72}
+  textColor: {r: 0.97, g: 0.94, b: 0.86, a: 1}
+  accentColor: {r: 0.55, g: 0.9, b: 1, a: 1}
+  goldColor: {r: 1, g: 0.83, b: 0.42, a: 1}
+  paperColor: {r: 0.96, g: 0.91, b: 0.78, a: 0.97}
+  inkColor: {r: 0.22, g: 0.16, b: 0.12, a: 1}
+  toastSeconds: 4.5
+  bannerSeconds: 6.5
+  movePrompt: 'WASD / Arrows: Move'
