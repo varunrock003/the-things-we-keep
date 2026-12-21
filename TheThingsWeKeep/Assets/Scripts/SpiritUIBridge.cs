@@ -1,78 +1,39 @@
-
 using UnityEngine;
 
-/// <summary>
-/// Connects Spirit possession state to the UI.
-/// </summary>
+/// <summary>Uses the same object selection rules as the possession controller.</summary>
 public class SpiritUIBridge : MonoBehaviour
 {
     public PossessionController possession;
     public InteractionUIController ui;
-
-    private PossessableObject lastObject;
-    private PossessableObject lastNearby;
-
+    private PossessableObject lastObject, lastNearby;
+    private bool wasBlocked;
     private void Update()
     {
-        if (possession == null || ui == null)
+        if (possession == null || ui == null) return;
+        if (!possession.InputAllowed)
+        {
+            if (!wasBlocked) ui.HidePrompt();
+            wasBlocked = true;
+            lastObject = lastNearby = null;
             return;
-
+        }
+        bool refresh = wasBlocked;
+        wasBlocked = false;
         PossessableObject current = possession.CurrentObject;
-
         if (current != null)
         {
-            if (lastObject != current)
-            {
-                ui.ShowPossessedPrompt(
-                    current.objectName,
-                    current.verbName
-                );
-            }
-
+            if (refresh || lastObject != current) ui.ShowPossessedPrompt(current.objectName, current.verbName);
             lastObject = current;
             lastNearby = null;
             return;
         }
-
-        PossessableObject nearby = FindNearbyObject();
-
-        if (lastObject != null || lastNearby != nearby)
+        PossessableObject nearby = possession.FindNearbyObject();
+        if (refresh || lastObject != null || lastNearby != nearby)
         {
-            if (nearby != null)
-                ui.ShowNearbyPrompt(nearby.objectName);
-            else
-                ui.HidePrompt();
+            if (nearby != null) ui.ShowNearbyPrompt(nearby.objectName);
+            else ui.HidePrompt();
         }
-
         lastObject = null;
         lastNearby = nearby;
-    }
-
-    private PossessableObject FindNearbyObject()
-    {
-        if (possession.objectsInRoom == null)
-            return null;
-
-        PossessableObject nearest = null;
-        float nearestDistance = possession.possessionRange;
-
-        foreach (PossessableObject obj in possession.objectsInRoom)
-        {
-            if (obj == null || !obj.isActiveAndEnabled)
-                continue;
-
-            float distance = Vector3.Distance(
-                possession.transform.position,
-                obj.transform.position
-            );
-
-            if (distance <= nearestDistance)
-            {
-                nearest = obj;
-                nearestDistance = distance;
-            }
-        }
-
-        return nearest;
     }
 }
