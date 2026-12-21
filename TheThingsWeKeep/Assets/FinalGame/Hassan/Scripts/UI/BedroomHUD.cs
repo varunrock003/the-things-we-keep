@@ -81,9 +81,25 @@ public class BedroomHUD : MonoBehaviour
         if (musicBox != null && musicBox.Puzzle != null)
             musicBox.Puzzle.OnPuzzleCompleted.RemoveListener(HandleSolved);
     }
-
+    [SerializeField] private Transform bedroomRoot;
     private void Update()
     {
+        bool visible = possession != null && possession.InputAllowed;
+
+        if (visible && bedroomRoot != null)
+        {
+            Vector3 p = bedroomRoot.InverseTransformPoint(
+                possession.transform.position);
+
+            visible = Mathf.Abs(p.x) <= 3.4f &&
+                      Mathf.Abs(p.z) <= 2.9f;
+        }
+
+        if (root != null)
+            root.gameObject.SetActive(visible);
+
+        if (!visible)
+            return;
         UpdatePrompt();
         UpdateDial();
         UpdateToast();

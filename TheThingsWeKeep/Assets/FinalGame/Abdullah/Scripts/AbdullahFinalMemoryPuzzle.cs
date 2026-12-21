@@ -128,4 +128,27 @@ public class AbdullahFinalMemoryPuzzle : MonoBehaviour
 
         dialogueManager.ShowEnding();
     }
+    public void ResetPuzzle()
+    {
+        recipeRecovered = false;
+        photographRecovered = false;
+        melodyRecovered = false;
+        completed = false;
+
+        selected.Clear();
+
+        if (puzzlePanel != null)
+            puzzlePanel.SetActive(false);
+
+        if (closedLid != null)
+            closedLid.SetActive(true);
+
+        if (openLid != null)
+            openLid.SetActive(false);
+
+        if (grandmotherLetter != null)
+            grandmotherLetter.SetActive(false);
+
+        ClearSelection();
+    }
 }

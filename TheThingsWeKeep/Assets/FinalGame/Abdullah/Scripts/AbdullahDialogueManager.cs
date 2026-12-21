@@ -17,9 +17,9 @@ public class AbdullahDialogueManager : MonoBehaviour
     private int currentLine;
     private bool showingEnding;
 
-    private void Start()
+    private void Awake()
     {
-        ShowOpening();
+        ResetDialogue();
     }
 
     public void ShowOpening()

@@ -49,7 +49,9 @@ public class PossessionController : MonoBehaviour
         foreach (var obj in objectsInRoom)
         {
             if (obj == null || !obj.isActiveAndEnabled) continue;
-            float distance = Vector3.Distance(transform.position, obj.transform.position);
+            Vector3 delta = obj.transform.position - transform.position;
+            delta.y = 0f;
+            float distance = delta.magnitude;
             if (distance > best) continue;
             if (wallMask.value != 0 && Physics.Linecast(transform.position, obj.transform.position, wallMask, QueryTriggerInteraction.Ignore)) continue;
             nearest = obj;
