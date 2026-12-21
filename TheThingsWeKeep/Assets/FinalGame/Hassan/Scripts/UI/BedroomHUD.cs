@@ -324,13 +324,13 @@ public class BedroomHUD : MonoBehaviour
         root = (RectTransform)canvasGo.transform;
 
         // Top left, under the PossessionController's OnGUI label.
-        objectivePanel = Panel("Objective", root, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -64), new Vector2(620, 92), panelColor);
+        objectivePanel = Panel("Objective", root, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -155), new Vector2(620, 92), panelColor);
         Text("Label", objectivePanel.transform, "OBJECTIVE", 18, accentColor, TextAlignmentOptions.TopLeft, new Vector2(20, -12), new Vector2(580, 26), FontStyles.Bold);
         objectiveText = Text("Text", objectivePanel.transform, "", 26, textColor, TextAlignmentOptions.TopLeft, new Vector2(20, -38), new Vector2(580, 50));
         objectivePanel.SetActive(false);
 
         // Top right.
-        trayPanel = Panel("Symbols", root, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(300, 112), panelColor);
+        trayPanel = Panel("Symbols", root, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -125), new Vector2(300, 112), panelColor);
         Text("Label", trayPanel.transform, "SYMBOLS FOUND", 18, accentColor, TextAlignmentOptions.Top, new Vector2(0, -10), new Vector2(300, 26), FontStyles.Bold, center: true);
         trayIcons = new Image[3];
         for (int i = 0; i < 3; i++)
@@ -341,11 +341,11 @@ public class BedroomHUD : MonoBehaviour
         }
 
         // Bottom centre.
-        promptPanel = Panel("Prompt", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(1100, 64), panelColor);
+        promptPanel = Panel("Prompt", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 100), new Vector2(1100, 64), panelColor);
         promptText = Text("Text", promptPanel.transform, "", 28, textColor, TextAlignmentOptions.Center, Vector2.zero, new Vector2(1080, 64), center: true, centerAnchor: true);
 
         // Just above the prompt.
-        var toastPanel = Panel("Toast", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(1200, 70), new Color(0, 0, 0, 0));
+        var toastPanel = Panel("Toast", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 184), new Vector2(1200, 70), new Color(0, 0, 0, 0));
         toastGroup = toastPanel.AddComponent<CanvasGroup>();
         toastGroup.alpha = 0f;
         toastText = Text("Text", toastPanel.transform, "", 30, textColor, TextAlignmentOptions.Center, Vector2.zero, new Vector2(1200, 70), FontStyles.Italic, center: true, centerAnchor: true);
@@ -353,7 +353,7 @@ public class BedroomHUD : MonoBehaviour
         toastText.outlineColor = new Color32(0, 0, 0, 200);
 
         // Above the messages.
-        dialPanel = Panel("Dial", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 210), new Vector2(560, 250), panelColor);
+        dialPanel = Panel("Dial", root, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 270), new Vector2(560, 250), panelColor);
         Text("Label", dialPanel.transform, "MUSIC BOX", 18, accentColor, TextAlignmentOptions.Top, new Vector2(0, -10), new Vector2(560, 26), FontStyles.Bold, center: true);
         dialSlots = new Image[3];
         for (int i = 0; i < 3; i++)
@@ -362,8 +362,15 @@ public class BedroomHUD : MonoBehaviour
             dialSlots[i] = ImageAt("Slot" + i, dialPanel.transform, new Vector2(-110 + i * 110, -86), new Vector2(70, 70));
         }
         dialSelected = ImageAt("Selected", dialPanel.transform, new Vector2(0, -170), new Vector2(54, 54));
-        dialName = Text("Name", dialPanel.transform, "", 26, textColor, TextAlignmentOptions.Center, new Vector2(0, -200), new Vector2(520, 34), center: true);
-        dialStatus = Text("Status", dialPanel.transform, "", 20, new Color(textColor.r, textColor.g, textColor.b, 0.75f), TextAlignmentOptions.Center, new Vector2(0, -224), new Vector2(520, 28), center: true);
+        dialName = Text("Name", dialPanel.transform, "", 26,
+     textColor, TextAlignmentOptions.Center,
+     new Vector2(0, -195), new Vector2(520, 30),
+     center: true);
+        dialStatus = Text("Status", dialPanel.transform, "", 20,
+    new Color(textColor.r, textColor.g, textColor.b, 0.75f),
+    TextAlignmentOptions.Center,
+    new Vector2(0, -225), new Vector2(520, 24),
+    center: true);
         dialPanel.SetActive(false);
 
         // Middle of the screen.

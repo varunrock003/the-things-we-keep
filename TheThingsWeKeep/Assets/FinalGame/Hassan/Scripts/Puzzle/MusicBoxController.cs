@@ -177,15 +177,20 @@ public class MusicBoxController : BedroomVerbBase
         }
     }
 
+
     protected override void OnReleased()
     {
         base.OnReleased();
+
+        StopMelody();
+
         if (pausedMovement != null)
         {
             pausedMovement.enabled = true;
             pausedMovement = null;
         }
     }
+
 
     private void HandleSelected(BedroomSymbol symbol)
     {

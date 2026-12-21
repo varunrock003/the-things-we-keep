@@ -61,20 +61,28 @@ public class InteractionUIController : MonoBehaviour
             possessedPrompt.SetActive(false);
     }
 
+
     public void ShowClue(string message)
     {
+        CancelInvoke(nameof(HideClue));
+
         if (clueText != null)
             clueText.text = message;
 
         if (cluePanel != null)
             cluePanel.SetActive(true);
+
+        Invoke(nameof(HideClue), 6f);
     }
 
     public void HideClue()
     {
+        CancelInvoke(nameof(HideClue));
+
         if (cluePanel != null)
             cluePanel.SetActive(false);
     }
+
 
     public void ShowCompletion(string message)
     {
