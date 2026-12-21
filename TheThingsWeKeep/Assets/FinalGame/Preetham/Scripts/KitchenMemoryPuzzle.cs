@@ -246,6 +246,19 @@ public class KitchenMemoryPuzzle : MonoBehaviour
         if (statusText != null)
             statusText.text = message;
 
+        bool isResetMessage =
+            message == "Explore the kitchen and discover the clues.";
+
+        bool isDiscoveredClue =
+            message == "Tea must be prepared before honey." ||
+            message == "Lemon must be added last.";
+
+        if (!isResetMessage)
+        {
+            InteractionUIController.ShowPuzzleHint(
+                message, isDiscoveredClue);
+        }
+
         onFeedback?.Invoke();
     }
 }

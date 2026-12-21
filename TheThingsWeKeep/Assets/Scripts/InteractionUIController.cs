@@ -61,7 +61,22 @@ public class InteractionUIController : MonoBehaviour
             possessedPrompt.SetActive(false);
     }
 
+    public static void ShowPuzzleHint(
+    string message, bool recordInJournal = false)
+    {
+        var ui = FindFirstObjectByType<InteractionUIController>();
 
+        if (ui != null)
+            ui.ShowClue(message);
+
+        if (recordInJournal)
+        {
+            var journal = FindFirstObjectByType<FinalUIController>();
+
+            if (journal != null)
+                journal.AddClue(message);
+        }
+    }
     public void ShowClue(string message)
     {
         CancelInvoke(nameof(HideClue));

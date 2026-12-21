@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -13,7 +14,10 @@ public class LivingRoomMemoryPuzzle : MonoBehaviour
     {
         clueRevealed = true;
 
-        Debug.Log("[Living Room] Arrange the memories: Childhood, Wedding, Family.");
+        ShowFeedback(
+            "Arrange the memories: Childhood, Wedding, Family.",
+            true
+        );
     }
 
     public void SelectChildhood()
@@ -38,7 +42,7 @@ public class LivingRoomMemoryPuzzle : MonoBehaviour
 
         if (!clueRevealed)
         {
-            Debug.Log("[Living Room] Find the clue first.");
+            ShowFeedback("Find the clue first.");
             return;
         }
 
@@ -46,13 +50,17 @@ public class LivingRoomMemoryPuzzle : MonoBehaviour
         {
             currentStep++;
 
-            Debug.Log("[Living Room] " + memoryName + " memory placed correctly.");
+            ShowFeedback(
+                memoryName + " memory placed correctly."
+            );
 
             if (currentStep == 3)
             {
                 puzzleCompleted = true;
 
-                Debug.Log("[Living Room] Puzzle completed! Family photograph recovered.");
+                ShowFeedback(
+                    "Family photograph recovered!"
+                );
 
                 onPuzzleCompleted?.Invoke();
             }
@@ -61,8 +69,20 @@ public class LivingRoomMemoryPuzzle : MonoBehaviour
         {
             currentStep = 0;
 
-            Debug.Log("[Living Room] Incorrect order. Try again.");
+            ShowFeedback(
+                "Incorrect order. Try again."
+            );
         }
+    }
+
+    private void ShowFeedback(
+        string message, bool recordClue = false)
+    {
+        Debug.Log("[Living Room] " + message);
+
+        InteractionUIController.ShowPuzzleHint(
+            message, recordClue
+        );
     }
 
     public void ResetPuzzle()
