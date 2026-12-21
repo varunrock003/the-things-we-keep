@@ -29,7 +29,11 @@ public class HouseGameManager : MonoBehaviour
     private bool inputRequested;
     private bool lastModal;
     public bool HasAllCoreMemories => memories.Contains("recipe") && memories.Contains("photograph") && memories.Contains("melody");
-    public bool CanAcceptGameplayInput => inputRequested && !AnyOpen(externalModalPanels);
+    public bool CanAcceptGameplayInput =>
+    inputRequested &&
+    !AnyOpen(externalModalPanels) &&
+    (followCamera == null ||
+    !followCamera.IsIntroPlaying);
 
     private void Start()
     {
@@ -69,10 +73,14 @@ public class HouseGameManager : MonoBehaviour
     public void StartNewGame()
     {
         ResetRun();
+
         inputRequested = true;
+
+        if (followCamera != null)
+            followCamera.BeginIntro();
+
         onOpening.Invoke();
     }
-
     public void ReturnToMenu()
     {
         ResetRun();
